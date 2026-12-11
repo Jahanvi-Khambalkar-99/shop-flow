@@ -11,8 +11,12 @@ products: dict[int, Product] = {}
 
 # GET ENDPOINTS
 @router.get("/products", response_model=list[ProductOut])
-def share_product_list(db : Session = Depends(get_db)):
-    rows = db.scalars(select(ProductDB)).all()
+def share_product_list(max_price: float | None = None, skip: int = 0, limit: int = 10, db : Session = Depends(get_db)):
+    query = select(ProductDB)
+    if max_price is not None: # Concept: Filter
+        query = query.where(ProductDB.price <= max_price)
+    query = query.order_by(ProductDB.id).offset(skip).limit(limit)
+    rows = db.scalars(query).all()
     return rows
     # return [{"id": p.id, "name": p.name, "price": p.price, "stock": p.stock} for p in rows]
 

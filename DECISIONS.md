@@ -13,3 +13,13 @@
 
 - **Trade-off:**
  Flask is simpler and I already knew it, and Django has more built in. With FastAPI, I had to learn Pydantic and type hints first, but it gave me validation and documentation without extra work.
+
+ ## 2. Why PostgreSQL (and SQLAlchemy)
+
+- **What I chose:** PostgreSQL as the database, with SQLAlchemy to talk to it from Python.
+
+- **Why:** Products need to survive a server restart, and a dict in memory doesn't. PostgreSQL is a reliable, widely used relational database, and I already use it in my work, so I can build on what I know. It's also what ShopFlow will need later for orders and users, where tables relate to each other. SQLAlchemy keeps the SQL out of my endpoints, builds queries safely with parameters, and manages sessions and connections for me.
+
+- **Other options I considered:** SQLite, which is simpler because it needs no server, MySQL, and a document database like MongoDB.
+
+- **Trade-off:** PostgreSQL needs a separate server and a password to set up, which is more work than SQLite, and SQLAlchemy adds a layer to learn. In return, I get a database that works the same way locally and in production, and my queries can't be broken by user input.

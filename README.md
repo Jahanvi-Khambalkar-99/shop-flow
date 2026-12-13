@@ -71,10 +71,14 @@ fastapi dev app/main.py
 ```
 Then open <http://127.0.0.1:8000/docs> to try the endpoints.
 
+
 ## Tests
+Run the automated tests with:
 ```bash
 pytest
 ```
+The tests cover every endpoint, including the error cases (422 and 404). Each test creates its own data and cleans up afterwards.
+
 
 ## What I learned
 - How a REST API is designed: resources, HTTP methods and status codes

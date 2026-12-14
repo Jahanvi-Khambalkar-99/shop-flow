@@ -63,4 +63,8 @@ def test_delete_missing_product():
     response = client.delete("/products/999999")
     assert response.status_code == 404
     print(response.status_code)
-    
+
+def test_create_product_empty_name():
+    response = client.post("/products", json={"name": "", "price":2.5, "stock":23})
+    assert response.status_code == 422
+    print(response.status_code)

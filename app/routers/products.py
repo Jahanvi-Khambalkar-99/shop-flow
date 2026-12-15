@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, Depends
+from fastapi import APIRouter, HTTPException, Depends # Dependency injection
 from sqlalchemy.orm import Session 
 from sqlalchemy import select
 from app.schemas import Product, ProductOut
@@ -11,10 +11,12 @@ products: dict[int, Product] = {}
 
 # GET ENDPOINTS
 @router.get("/products", response_model=list[ProductOut])
-def share_product_list(max_price: float | None = None, skip: int = 0, limit: int = 10, db : Session = Depends(get_db)):
+def share_product_list(max_price: float | None = None, name: str | None = None, skip: int = 0, limit: int = 10, db : Session = Depends(get_db)):
     query = select(ProductDB)
     if max_price is not None: # Concept: Filter
         query = query.where(ProductDB.price <= max_price)
+    if name is not None:
+        query = query.where(ProductDB.name.ilike(f"%{name}%"))
     query = query.order_by(ProductDB.id).offset(skip).limit(limit)
     rows = db.scalars(query).all()
     return rows

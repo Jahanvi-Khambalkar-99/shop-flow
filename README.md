@@ -87,9 +87,6 @@ The tests cover every endpoint, including the error cases (422 and 404). Each te
 - Keeping secrets out of Git with `.env`
 - Writing automated tests with Pytest
 
-## Planned next
-- Users and login, orders, Docker, deployment to AWS, and an AI shopping assistant.
-
 ## API docs
 ![Shopflow API Docs](screenshots/docs.png)
 
@@ -98,5 +95,19 @@ The tests cover every endpoint, including the error cases (422 and 404). Each te
 - A product is created, the server is restarted,and the product is still there because the data lives in Postgre SQL
 [Watch the demo](screenshots/demo_1.mp4)
 
+## How the tests work
 
+The tests don't use my real database. They use a separate **test database** (`shopflow_test`), so they can create and delete data without touching real data.
 
+This is set up in `test/conftest.py`, a special file that pytest loads automatically before any test runs. It does two things:
+
+1. **Creates the tables** in the test database before each test, and drops them afterwards, so every test starts clean.
+2. **Swaps the database dependency.** The app normally gets its database session from `get_db`. In tests, `app.dependency_overrides` replaces `get_db` with a version that uses the test database. The endpoints' code doesn't change at all.
+
+The test database address is set in `.env` as `TEST_DATABASE_URL`. 
+
+``` bash 
+- See `DECISIONS.md` for why the setup lives in `conftest.py`. ```
+
+## Planned next
+- Users and login, orders, Docker, deployment to AWS, and an AI shopping assistant.

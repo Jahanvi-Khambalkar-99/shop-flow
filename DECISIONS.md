@@ -23,3 +23,14 @@
 - **Other options I considered:** SQLite, which is simpler because it needs no server, MySQL, and a document database like MongoDB.
 
 - **Trade-off:** PostgreSQL needs a separate server and a password to set up, which is more work than SQLite, and SQLAlchemy adds a layer to learn. In return, I get a database that works the same way locally and in production, and my queries can't be broken by user input.
+
+
+## 3. A separate test database, set up in `conftest.py`
+
+- **What I chose:** a separate `shopflow_test` database for tests, with the setup in `test/conftest.py`.
+
+- **Why:** tests create and delete data, so they must never touch the real database. Pytest loads `conftest.py` automatically before every test, so the safe setup applies to all tests without anyone having to import it.
+
+- **Other options I considered:** a normal file like `testdb.py` that each test file imports, and testing against the real database.
+
+- **Trade-off:** a second database to create and keep in sync, and a little more setup code. In return, a test can never wipe real data, and I can't forget the setup.
